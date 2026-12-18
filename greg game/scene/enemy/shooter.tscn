@@ -10,7 +10,6 @@
 [ext_resource type="Texture2D" uid="uid://cxpwboqob48fy" path="res://asest/sprite/allelse/robotShooCannoncyan.png" id="6_tucrc"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_t0mhi"]
-friction = 0.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xx7w4"]
 custom_solver_bias = 1.0
@@ -303,7 +302,7 @@ _data = {
 &"new_animation": SubResource("Animation_br7ry")
 }
 
-[node name="enemyman" type="RigidBody2D" unique_id=1826118882 node_paths=PackedStringArray("coll", "area", "sprit")]
+[node name="shooter" type="RigidBody2D" unique_id=1826118882 node_paths=PackedStringArray("coll", "area", "sprit")]
 z_index = 1
 collision_layer = 0
 collision_mask = 2097152

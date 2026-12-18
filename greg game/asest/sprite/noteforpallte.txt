@@ -1,0 +1,9 @@
+alright the pattern goes like this:
+1.outline
+2.outer outline (in reference.png it might seem same, but its actually 254, not 255
+3.eyes
+4.body
+5.body-checkerboard
+6.skin
+7.hat
+8.hat-checkerboard

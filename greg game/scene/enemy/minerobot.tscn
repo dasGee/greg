@@ -1,0 +1,450 @@
+[gd_scene format=3 uid="uid://pns1vy0g6gvf"]
+
+[ext_resource type="Script" uid="uid://0qtw7feesuja" path="res://scene/enemy/evilant.gd" id="1_4vbo6"]
+[ext_resource type="Texture2D" uid="uid://bkv2nw8jabf8l" path="res://asest/sprite/allelse/Minerobot.png" id="2_kcl3t"]
+[ext_resource type="Texture2D" uid="uid://d3s5ybs016od3" path="res://asest/sprite/allelse/GunNotGuntastic.png" id="3_qldvl"]
+[ext_resource type="Texture2D" uid="uid://bqjtt5kytbrnr" path="res://asest/sprite/allelse/pickanaxe.png" id="4_3awjw"]
+[ext_resource type="Texture2D" uid="uid://dc7ngr4lf3s7w" path="res://asest/sprite/allelse/smile.png" id="4_7r7io"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1qx0p"]
+friction = 0.35
+bounce = 0.5
+absorbent = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3awjw"]
+atlas = ExtResource("2_kcl3t")
+region = Rect2(0, 0, 64, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7r7io"]
+atlas = ExtResource("2_kcl3t")
+region = Rect2(128, 0, 64, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_15grp"]
+atlas = ExtResource("2_kcl3t")
+region = Rect2(0, 0, 64, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nif12"]
+atlas = ExtResource("2_kcl3t")
+region = Rect2(64, 0, 64, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cqeho"]
+atlas = ExtResource("2_kcl3t")
+region = Rect2(192, 0, 64, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_loydq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3awjw")
+}],
+"loop": 1,
+"name": &"stand",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_7r7io")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_15grp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nif12")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cqeho")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_frfc4"]
+custom_solver_bias = 1.0
+size = Vector2(18, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_colkm"]
+size = Vector2(20, 30)
+
+[sub_resource type="Gradient" id="Gradient_j0htg"]
+interpolation_color_space = 1
+offsets = PackedFloat32Array(0.3, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7r7io"]
+gradient = SubResource("Gradient_j0htg")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Animation" id="Animation_3awjw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D/Pickanaxe:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node2D/Pickanaxe:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Node2D/Pickanaxe:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Node2D/Pickanaxe:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("GunNotGuntastic/TextureProgressBar:value")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("GunNotGuntastic/PointLight2D:color")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Line2D:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath(".:shooting")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_15grp"]
+resource_name = "aim"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GunNotGuntastic/TextureProgressBar:value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [50.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GunNotGuntastic/PointLight2D:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.9, 1, 1.0333331, 1.3333336, 1.3666667, 1.6666669, 1.6999999, 2, 2.0333333, 2.3333333, 2.3666666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 0, 1), Color(1, 1, 1, 0), Color(1, 1, 0, 1), Color(1, 1, 1, 0), Color(1, 1, 0, 1), Color(1, 1, 1, 0), Color(1, 1, 0, 1), Color(1, 1, 1, 0), Color(1, 1, 0, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Line2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 1.0332999, 1.3333336, 1.3666335, 1.6666669, 1.6999668, 2, 2.0333, 2.3333333, 2.3666332),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1, 1.3333336, 1.6666669, 2, 2.3333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"shoot"
+}, {
+"args": [],
+"method": &"shoot"
+}, {
+"args": [],
+"method": &"shoot"
+}, {
+"args": [],
+"method": &"shoot"
+}, {
+"args": [],
+"method": &"shoot"
+}]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:shooting")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_7r7io"]
+resource_name = "goup"
+length = 0.4667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D/Pickanaxe:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.26666668, 0.4),
+"transitions": PackedFloat32Array(1, 0.48296815, 2.2191396, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-20, -80), Vector2(0, -40), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node2D/Pickanaxe:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.26666668, 0.4),
+"transitions": PackedFloat32Array(1, 0.35355335, 2.9281716, 0.37892914),
+"update": 0,
+"values": [0.0, -0.3490658503988659, -0.6981317007977318, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Node2D/Pickanaxe:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.46666664),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Node2D/Pickanaxe:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.13333333, 0.3333333, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_15grp"]
+_data = {
+&"RESET": SubResource("Animation_3awjw"),
+&"aim": SubResource("Animation_15grp"),
+&"goup": SubResource("Animation_7r7io")
+}
+
+[sub_resource type="Curve" id="Curve_k31er"]
+_limits = [1.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_katvy"]
+colors = PackedColorArray(1, 1, 0, 0, 1, 1, 0, 1)
+
+[node name="enemyman" type="RigidBody2D" unique_id=1276728738 node_paths=PackedStringArray("coll", "area", "sprit")]
+collision_layer = 0
+collision_mask = 2097152
+mass = 2.0
+physics_material_override = SubResource("PhysicsMaterial_1qx0p")
+lock_rotation = true
+script = ExtResource("1_4vbo6")
+waitforshoot = 9.0
+jumpcool = 2.0
+health = 99
+coll = NodePath("CollisionShape2D")
+area = NodePath("Area2D")
+sprit = NodePath("AnimatedSprite2D")
+metadata/_custom_type_script = "uid://dlfwjqgaclqnq"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=303867705]
+scale = Vector2(0.45, 0.45)
+sprite_frames = SubResource("SpriteFrames_loydq")
+animation = &"walk"
+autoplay = "walk"
+frame_progress = 0.45020026
+offset = Vector2(0, -8.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1976486402]
+position = Vector2(0, 2.75)
+shape = SubResource("RectangleShape2D_frfc4")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=986836924]
+collision_layer = 16578
+collision_mask = 16578
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1135908326]
+position = Vector2(0, 2.75)
+shape = SubResource("RectangleShape2D_colkm")
+
+[node name="look" type="RayCast2D" parent="." unique_id=1957201693]
+top_level = true
+target_position = Vector2(0, 0)
+
+[node name="GunNotGuntastic" type="Sprite2D" parent="." unique_id=498645115]
+position = Vector2(0, 3)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_qldvl")
+offset = Vector2(35, 0)
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="GunNotGuntastic" unique_id=1970794052]
+offset_left = 64.0
+offset_top = -41.0
+offset_right = 128.00002
+offset_bottom = 23.0
+rotation = 1.5707964
+pivot_offset = Vector2(32.000008, 32)
+step = 0.0
+fill_mode = 8
+texture_progress = ExtResource("4_7r7io")
+tint_progress = Color(0, 0, 0, 0.1882353)
+
+[node name="PointLight2D" type="PointLight2D" parent="GunNotGuntastic" unique_id=1484630681]
+position = Vector2(90, -9)
+scale = Vector2(15, 15)
+color = Color(1, 1, 0, 0)
+energy = 3.0
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 1)
+texture = SubResource("GradientTexture2D_7r7io")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1418745672]
+position = Vector2(0, 3)
+target_position = Vector2(-14, 0)
+collision_mask = 2097152
+
+[node name="RayCast2D3" type="RayCast2D" parent="." unique_id=307397540]
+position = Vector2(-16, 18)
+target_position = Vector2(0, 10)
+collision_mask = 2097152
+
+[node name="RayCast2D4" type="RayCast2D" parent="." unique_id=1012539819]
+position = Vector2(16, 18)
+target_position = Vector2(0, 10)
+collision_mask = 2097152
+
+[node name="RayCast2D2" type="RayCast2D" parent="." unique_id=1400180654]
+position = Vector2(0, 3)
+target_position = Vector2(14, 0)
+collision_mask = 2097152
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1701664518]
+libraries/ = SubResource("AnimationLibrary_15grp")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=745944702]
+z_index = -1
+position = Vector2(0, 3)
+scale = Vector2(0.35, 0.35)
+
+[node name="Pickanaxe" type="Sprite2D" parent="Node2D" unique_id=1433102591]
+visible = false
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("4_3awjw")
+offset = Vector2(0, -10)
+
+[node name="Timer" type="Timer" parent="." unique_id=1753428582]
+process_callback = 0
+wait_time = 0.515
+one_shot = true
+
+[node name="Timer2" type="Timer" parent="." unique_id=612481065]
+process_callback = 0
+wait_time = 5.0
+one_shot = true
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1711612145]
+modulate = Color(1, 1, 1, 0)
+z_index = -1
+position = Vector2(0, 3)
+points = PackedVector2Array(0, -2.7, 75, -2.7)
+width = 1.0
+width_curve = SubResource("Curve_k31er")
+default_color = Color(1, 1, 0, 1)
+gradient = SubResource("Gradient_katvy")
+
+[node name="RayCast2D" type="RayCast2D" parent="Line2D" unique_id=1434818751]
+position = Vector2(0, -2.7)
+target_position = Vector2(500, 0)
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer2" to="." method="_on_timer_2_timeout"]

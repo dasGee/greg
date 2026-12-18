@@ -1,6 +1,13 @@
 @tool
 extends Node2D
 @export var color = Color(1.0, 1.0, 1.0, 1.0)
-# Called when the node enters the scene tree for the first time.
+@export var rot = false
+#
 func _ready():
-	$PointLight2D.color=color
+	if rot==true:
+		rotation_degrees=randi_range(0,360)
+		$PointLight2D.global_rotation=0
+	if color == Color(1.0, 1.0, 1.0, 1.0):
+		$PointLight2D.color = modulate
+	else:
+		$PointLight2D.color=color

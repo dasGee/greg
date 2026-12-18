@@ -238,6 +238,7 @@ limit_enabled = false
 position_smoothing_speed = 35.0
 script = ExtResource("4_jy0wv")
 maximi = 6
+minimi = 0.1
 
 [node name="pickUp" parent="." unique_id=1438643035 node_paths=PackedStringArray("destroyee") instance=ExtResource("9_4wiwy")]
 position = Vector2(-106, -13)

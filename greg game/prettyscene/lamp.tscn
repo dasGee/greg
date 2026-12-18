@@ -14,14 +14,14 @@ shader_parameter/inside = false
 shader_parameter/add_margins = true
 shader_parameter/number_of_images = Vector2(1, 1)
 
-[sub_resource type="Gradient" id="Gradient_j0htg"]
+[sub_resource type="Gradient" id="Gradient_dv31n"]
 interpolation_color_space = 1
 offsets = PackedFloat32Array(0.6, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 metadata/_snap_enabled = true
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_gkvwv"]
-gradient = SubResource("Gradient_j0htg")
+gradient = SubResource("Gradient_dv31n")
 fill = 2
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0, 1)
@@ -29,6 +29,7 @@ fill_to = Vector2(0, 1)
 [node name="Node2D" type="Node2D" unique_id=113149480]
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_dv31n")
+rot = null
 
 [node name="Lamp" type="Sprite2D" parent="." unique_id=2111380882]
 material = SubResource("ShaderMaterial_dv31n")

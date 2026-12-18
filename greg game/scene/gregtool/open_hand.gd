@@ -1,6 +1,8 @@
 extends itemer
 var config = ConfigFile.new()
 var err = config.load("user://Greg.cfg")
+func _ready() -> void:
+	$Openhandeye.material.set_shader_parameter("output_palette_texture",load("res://asest/sprite/pallte/"+config.get_value("settings","palette","default")+".png"))
 func _physics_process(_delta: float):
 	#super(delta)
 	if $RayCast2D.is_colliding():

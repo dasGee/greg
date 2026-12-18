@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://8je7y66blfqy"]
 
 [ext_resource type="Texture2D" uid="uid://crg4q8bvtofqp" path="res://asest/sprite/allelse/bulbant.png" id="1_4s2dt"]
+[ext_resource type="PackedScene" uid="uid://111j3uwmxbed" path="res://scene/interactalbe/handInteract.tscn" id="2_cei03"]
+[ext_resource type="Script" uid="uid://djc4lt860x0a0" path="res://scene/bulbanteat.gd" id="3_3md8v"]
+[ext_resource type="AudioStream" uid="uid://coefbqepa7o7s" path="res://asest/sound/bunny.wav" id="4_3md8v"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c10ll"]
 atlas = ExtResource("1_4s2dt")
@@ -13,6 +16,18 @@ region = Rect2(64, 0, 64, 64)
 [sub_resource type="AtlasTexture" id="AtlasTexture_3md8v"]
 atlas = ExtResource("1_4s2dt")
 region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d64wm"]
+atlas = ExtResource("1_4s2dt")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_csuy7"]
+atlas = ExtResource("1_4s2dt")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ywod1"]
+atlas = ExtResource("1_4s2dt")
+region = Rect2(128, 64, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xx7w4"]
 animations = [{
@@ -29,28 +44,41 @@ animations = [{
 "loop": 1,
 "name": &"default",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_d64wm")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_csuy7")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_ywod1")
+}],
+"loop": 1,
+"name": &"eaten",
+"speed": 5.0
 }]
 
-[sub_resource type="Gradient" id="Gradient_j0htg"]
+[sub_resource type="Gradient" id="Gradient_3md8v"]
 interpolation_color_space = 1
 offsets = PackedFloat32Array(0.1, 0.9)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 metadata/_snap_enabled = true
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_d64wm"]
-gradient = SubResource("Gradient_j0htg")
+gradient = SubResource("Gradient_3md8v")
 fill = 2
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0, 1)
 
 [node name="bulbant" type="Node2D" unique_id=802847584]
-z_index = -5
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=391719908]
 z_index = -2
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_xx7w4")
-frame_progress = 0.64359945
+frame_progress = 0.08193095
 offset = Vector2(-2, 0)
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=58854212]
@@ -61,3 +89,13 @@ blend_mode = 2
 shadow_enabled = true
 shadow_color = Color(0, 0, 0, 1)
 texture = SubResource("GradientTexture2D_d64wm")
+
+[node name="Node2D" parent="." unique_id=642455870 instance=ExtResource("2_cei03")]
+position = Vector2(0, 6)
+script = ExtResource("3_3md8v")
+
+[node name="WoodenNetSpin" type="AudioStreamPlayer" parent="." unique_id=425487534]
+stream = ExtResource("4_3md8v")
+volume_db = -10.0
+pitch_scale = 0.25
+bus = &"sfx"

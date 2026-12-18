@@ -30,8 +30,13 @@ var health: float = 100:
 var orb: int = 0:
 	set(val):
 		orb = val
-		print(orb)
-var scrap: int = 0
+var scrap: int = 0:
+	set(val):
+		if val <= 30:
+			scrap=val
+		elif val >30:
+			scrap = 30
+			score+=10
 var ammo: int = 0
 var text: String
 var lock = false

@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var maxhealth: int
-@onready var spr: AnimatedSprite2D = $AnimatedSprite2D
+@onready var spr: AnimatedSprite2D = $SubViewport/AnimatedSprite2D
 
 var getdown = 1.0
 var speedmuilt =1.0
@@ -43,6 +43,7 @@ func _gothit(_meh):
 
 
 func _ready():
+	$Sprite2D.material.set_shader_parameter("output_palette_texture",load("res://asest/sprite/pallte/"+config.get_value("settings","palette","default")+".png"))
 	for a in g.DefaultTools:
 		if g.DefaultTools[a] is not String:
 			if g.DefaultTools[a] == load("res://scene/gregtool/openHand.tscn"):
@@ -62,6 +63,9 @@ func _ready():
 			g.tools.set(a+1,g.DefaultTools.get(a+1))
 		elif g.tools.get(a+1) is String:
 			g.tools.set(a+1,load("res://scene/gregtool/openHand.tscn"))
+	if randi_range(1,91)==1:#because just having car key man every now and then wasnt enough
+		await get_tree().create_timer(2.5).timeout
+		$AnimationPlayer.play("BACKFLIP")
 
 func _jump():
 	JUMP_VELOCITY = -350 - abs(velocity.x * 0.45)

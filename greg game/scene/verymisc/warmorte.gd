@@ -60,3 +60,10 @@ func sette():
 				meh = g.DefaultTools.get(a+1).instantiate()
 				waw.texture_normal = meh.get("img")
 				meh.queue_free()
+
+
+func _on_line_edit_text_submitted(new_text: String) -> void:
+	var wer=new_text.to_lower()
+	if FileAccess.file_exists("res://asest/sprite/pallte/"+wer+".png")==true:
+		config.set_value("settings", "palette",wer)
+		config.save("user://Greg.cfg")

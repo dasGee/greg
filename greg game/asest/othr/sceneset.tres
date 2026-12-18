@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://8je7y66blfqy" path="res://prettyscene/bulbant.tscn" id="14_katvy"]
 [ext_resource type="PackedScene" uid="uid://c87umt01g5qqy" path="res://prettyscene/nest.tscn" id="15_sf7et"]
 [ext_resource type="PackedScene" uid="uid://8rkos3evsxwr" path="res://scene/springywall.tscn" id="16_alajr"]
+[ext_resource type="PackedScene" uid="uid://8xswusjyc111" path="res://prettyscene/crystal.tscn" id="17_katvy"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_3rh50"]
 tile_data = PackedInt32Array(65536, 0, 1611202560, 1, 0, 589824, 131073, 0, 805896192, 65538, 0, 1342767104)
@@ -29,6 +30,7 @@ scenes/1/scene = ExtResource("1")
 scenes/2/scene = ExtResource("7")
 scenes/3/scene = ExtResource("8")
 scenes/4/scene = ExtResource("9")
+scenes/5/scene = ExtResource("17_katvy")
 scenes/6/scene = ExtResource("11")
 scenes/7/scene = ExtResource("12")
 scenes/8/scene = ExtResource("13")

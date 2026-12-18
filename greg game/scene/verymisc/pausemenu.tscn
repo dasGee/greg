@@ -137,6 +137,31 @@ HScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_hr8m6")
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_loydq"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pikjh"]
+bg_color = Color(0, 0, 0, 0.19215687)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 0.7647059)
+border_blend = true
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0iivy"]
+bg_color = Color(0, 0, 0, 0.19215687)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 0.7647059)
+border_blend = true
+anti_aliasing = false
+
+[sub_resource type="Theme" id="Theme_loydq"]
+LineEdit/fonts/font = ExtResource("8")
+LineEdit/styles/focus = SubResource("StyleBoxFlat_pikjh")
+LineEdit/styles/normal = SubResource("StyleBoxFlat_0iivy")
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_emow3"]
 texture = ExtResource("16_n2dgi")
 texture_margin_left = 25.0
@@ -356,13 +381,12 @@ text = "[font=res://asest/greg.ttf][font_size=16][outline_size=5]unlocked tools:
 horizontal_alignment = 1
 
 [node name="RichTextLabel4" type="RichTextLabel" parent="warmorte" unique_id=1695896185]
-visible = false
-offset_left = 72.0
-offset_top = 80.0
-offset_right = 344.0
-offset_bottom = 128.0
+offset_left = 19.0
+offset_top = 31.0
+offset_right = 129.0
+offset_bottom = 56.0
 bbcode_enabled = true
-text = "[font=res://asest/greg.ttf][font_size=16][outline_size=5]WHATEVER sorry caps whatever is going to be here is not yet made "
+text = "[font=res://asest/greg.ttf][font_size=16][outline_size=5]Greg palette:"
 horizontal_alignment = 1
 
 [node name="Control" type="Control" parent="warmorte" unique_id=892444221]
@@ -502,6 +526,24 @@ offset_right = 50.0
 offset_bottom = 50.0
 texture = ExtResource("6_v5cmb")
 expand_mode = 1
+
+[node name="Control2" type="Control" parent="warmorte" unique_id=910538369]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="LineEdit" type="LineEdit" parent="warmorte/Control2" unique_id=161828692]
+propagate_maximum_size = true
+layout_mode = 0
+offset_left = 134.0
+offset_top = 23.0
+offset_right = 258.0
+offset_bottom = 54.0
+theme = SubResource("Theme_loydq")
+placeholder_text = "default"
+max_length = 15
+emoji_menu_enabled = false
 
 [node name="setting" type="Window" parent="." unique_id=1822110160]
 oversampling_override = 1.0
@@ -991,6 +1033,7 @@ metadata/_custom_type_script = "uid://dl2q2dnehqr1c"
 [connection signal="about_to_popup" from="warmorte" to="warmorte" method="_on_about_to_popup"]
 [connection signal="close_requested" from="warmorte" to="warmorte" method="_on_close_requested"]
 [connection signal="toggled" from="warmorte/ScrollContainer/Control/ColorRect0" to="warmorte/ScrollContainer/Control/ColorRect0" method="_on_toggled"]
+[connection signal="text_submitted" from="warmorte/Control2/LineEdit" to="warmorte" method="_on_line_edit_text_submitted"]
 [connection signal="close_requested" from="setting" to="setting" method="_on_close_requested"]
 [connection signal="value_changed" from="setting/HSlider" to="setting" method="_on_h_slider_value_changed"]
 [connection signal="value_changed" from="setting/usedelay" to="setting" method="_on_usedelay_value_changed"]

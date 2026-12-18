@@ -30,10 +30,10 @@ func _physics_process(_delta: float) -> void:
 			#sprit.animation = "stand"+variation
 		else:
 			#sprit.animation = "walk"+variation
-			if playered.global_position.x > global_position.x and $RayCast2D.is_colliding():
+			if playered.global_position.x-0.5 > global_position.x and $RayCast2D.is_colliding():
 				dir = 1
 				sprit.flip_h = false
-			elif playered.global_position.x < global_position.x and $RayCast2D2.is_colliding():
+			elif playered.global_position.x+0.5 < global_position.x and $RayCast2D2.is_colliding():
 				dir = -1
 				sprit.flip_h = true
 			else:

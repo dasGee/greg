@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://8xswusjyc111"]
+
+[ext_resource type="Texture2D" uid="uid://fibiudd81e1r" path="res://asest/sprite/allelse/crystal.png" id="1_b0ggb"]
+[ext_resource type="Script" uid="uid://bobhghvsi7fw" path="res://prettyscene/lamp.gd" id="1_lldnj"]
+
+[sub_resource type="Gradient" id="Gradient_j0htg"]
+interpolation_color_space = 1
+offsets = PackedFloat32Array(0.6, 1)
+colors = PackedColorArray(1, 1, 1, 0.6862745, 1, 1, 1, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lldnj"]
+gradient = SubResource("Gradient_j0htg")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.1, 0.75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5wh3h"]
+atlas = ExtResource("1_b0ggb")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_71hag"]
+atlas = ExtResource("1_b0ggb")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5y807"]
+atlas = ExtResource("1_b0ggb")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xx7w4"]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_5wh3h")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_71hag")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_5y807")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_71hag")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="crystal" type="Node2D" unique_id=1094130981]
+rotation = 0.99483764
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_lldnj")
+rot = true
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1429592315]
+rotation = -0.99483764
+scale = Vector2(8, 8)
+energy = 0.35
+blend_mode = 2
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 1)
+texture = SubResource("GradientTexture2D_lldnj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2050555471]
+sprite_frames = SubResource("SpriteFrames_xx7w4")
+autoplay = "default"
+frame_progress = 0.7065096
